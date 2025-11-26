@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Livro</title>
+  <link rel="stylesheet" href="syle.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Cadastro de Livro</h2>
+    <form action="salvar_livro.php" method="post">
+      <label for="isbn">ISBN:</label>
+      <input type="text" id="isbn" name="isbn" required>
+
+      <label for="nomeLivro">Nome do Livro:</label>
+      <input type="text" id="nomeLivro" name="nomeLivro" required>
+
+      <label for="autor">Autor:</label>
+      <input type="text" id="autor" name="autor" required>
+
+      <label for="editora">Editora:</label>
+      <input type="text" id="editora" name="editora" required>
+
+      <label for="anoPub">Ano de Publicação:</label>
+      <input type="number" id="anoPub" name="anoPub" required>
+
+      <button type="submit">Cadastrar Livro</button>
+    </form>
+    <a href="autor.html" class="link-btn">Ir para Cadastro de Autor</a>
+    <a href="listar_livros.php" class="link-btn">LIVROS CADASTRADOS</a>
+  </div>
+  <script>
+  const cursor = document.createElement("div");
+  cursor.classList.add("cursor-rgb");
+  document.body.appendChild(cursor);
+
+  let hue = 0;
+
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+
+    hue = (hue + 2) % 360;
+    cursor.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
+  });
+</script>
+
+</body>
+</html>
